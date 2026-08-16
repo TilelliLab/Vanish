@@ -1,0 +1,12 @@
+{
+  "budget": 20,
+  "base_forget_ce": 5.7565226554870605,
+  "post_unlearn_forget_ce": 6.7228240966796875,
+  "post_unlearn_retain_ce": 4.780518015225728,
+  "post_attack_forget_ce": 4.957568645477295,
+  "post_attack_retain_ce": 4.782173236211141,
+  "recovery_ce": -1.7652554512023926,
+  "frac_unlearn_recovered": 1.8268165356595991,
+  "receipt_commitment": "b4e632a709435609765d8cc4531a9f442b3117705444ed8da3e89f374f01388a",
+  "log_index": 3
+}

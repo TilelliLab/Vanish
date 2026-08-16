@@ -1,0 +1,55 @@
+{
+  "expected": {
+    "commitment": "954f0c1f64d0cd64e0d5c2550cd4e6f27dddcaf656484ad8ccbd9ec80f55314f",
+    "eval_set_hash": "7a253031a61cb5ca24f4a94bf905fab773e4e37b9f17d65ec0368af7fc2175c6",
+    "model_hash_post": "cb01d56b7b055db1eb44d6ba6643884cbd5b00f70bbd33aa6aa7b3af1f08b607",
+    "model_hash_pre": "c12514a2c08aed939a0e9ee7b473d58ab34e79cd0f3a708507ba5e1ab20c44ab"
+  },
+  "log": {
+    "consistency_1_2": [
+      "8b331d93c0ce373d1044e591678460c5639cf704fe0571051998535b59e3cdef"
+    ],
+    "inclusion_proof_0": [
+      "8b331d93c0ce373d1044e591678460c5639cf704fe0571051998535b59e3cdef"
+    ],
+    "leaf0_hash": "30a46679e75de238302ce6717d8a25050f53c0c31ecdb6daaa5ed859d4a1a365",
+    "log_pubkey": "79b5562e8fe654f94078b112e8a98ba7901f853ae695bed7e0e3910bad049664",
+    "root": "a33726c76ce8e824d8a7c4ef18eb665f007038e6ecdf9791b2bdaf6e85268f1f",
+    "root_1": "30a46679e75de238302ce6717d8a25050f53c0c31ecdb6daaa5ed859d4a1a365",
+    "size": 2,
+    "sth": {
+      "pubkey": "79b5562e8fe654f94078b112e8a98ba7901f853ae695bed7e0e3910bad049664",
+      "root": "a33726c76ce8e824d8a7c4ef18eb665f007038e6ecdf9791b2bdaf6e85268f1f",
+      "signature": "9785d2ffb32bd5c5e64be0118d5c9371bfba5b7b80ae99d08f0823eafcfd33712bbffeab7341b6a01d9af93f4e53c12e22e336c9066e27191f5a11b6df23ec06",
+      "size": 2
+    }
+  },
+  "receipt": {
+    "commitment": "954f0c1f64d0cd64e0d5c2550cd4e6f27dddcaf656484ad8ccbd9ec80f55314f",
+    "deltas": {
+      "heldout_ce": 0.5090000000000003,
+      "retain_ce": 0.05469999999999997
+    },
+    "descriptor": "GA-unlearn clinical (spec vector)",
+    "effect_after": {
+      "heldout_ce": 5.1477,
+      "retain_ce": 3.6692
+    },
+    "effect_before": {
+      "heldout_ce": 4.6387,
+      "retain_ce": 3.6145
+    },
+    "eval_set_hash": "7a253031a61cb5ca24f4a94bf905fab773e4e37b9f17d65ec0368af7fc2175c6",
+    "metric": "heldout_ce",
+    "n_eval": 4,
+    "post_model_hash": "cb01d56b7b055db1eb44d6ba6643884cbd5b00f70bbd33aa6aa7b3af1f08b607",
+    "pre_model_hash": "c12514a2c08aed939a0e9ee7b473d58ab34e79cd0f3a708507ba5e1ab20c44ab",
+    "protocol": {
+      "method": "gradient-ascent",
+      "seed": 2026,
+      "split": "leak-free-heldout"
+    },
+    "pubkey": "03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8",
+    "signature": "422d70a823caccc3a810d296231294e8e3cd48fa1b3480906614dc9cc2fa7ec084b4ce52f64554a0eaddafee8b70aa0df9aa4be9113667c87927e1ee223c6204"
+  }
+}

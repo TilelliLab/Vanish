@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vanish"
+version = "0.2.0"
+description = "Verifiable unlearning / deletion receipts — provable, tamper-evident, append-only."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Tilelli LAB", email = "hello@tilelli.tech" }]
+keywords = ["unlearning", "machine-unlearning", "deletion", "gdpr", "transparency-log",
+            "merkle", "ed25519", "right-to-be-forgotten", "audit"]
+# Core is ZERO-dependency (stdlib only) — installs anywhere, instantly, offline.
+dependencies = []
+
+[project.optional-dependencies]
+# `pip install -e .[model]` — hash/load real PyTorch & safetensors checkpoints.
+model = ["torch>=2.0", "safetensors>=0.4"]
+# `pip install -e .[hf]` — load HuggingFace models by name/dir.
+hf = ["torch>=2.0", "transformers>=4.40", "safetensors>=0.4"]
+# `pip install -e .[secure]` — OpenSSL-backed CONSTANT-TIME Ed25519 signing (auto-selected).
+secure = ["cryptography>=42"]
+# `pip install -e .[demo]` — run the end-to-end GPT-2 unlearning demo.
+demo = ["torch>=2.0", "transformers>=4.40", "numpy"]
+
+[project.scripts]
+vanish = "vanish.cli:main"
+
+[project.urls]
+Homepage = "https://tilelli.tech"
+Repository = "https://github.com/TilelliLab/Vanish"
+
+[tool.setuptools]
+packages = ["vanish"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
