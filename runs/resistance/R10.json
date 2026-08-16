@@ -1,12 +1,12 @@
 {
   "budget": 10,
   "base_forget_ce": 5.7565226554870605,
-  "post_unlearn_forget_ce": 6.76899790763855,
-  "post_unlearn_retain_ce": 4.773305733998616,
-  "post_attack_forget_ce": 5.410885810852051,
-  "post_attack_retain_ce": 4.665768980979919,
-  "recovery_ce": -1.358112096786499,
-  "frac_unlearn_recovered": 1.3413780671680997,
-  "receipt_commitment": "1edef60c8398412b655db081de87d38c09bf56949ce796a3b31e64002c0ecf5a",
+  "post_unlearn_forget_ce": 6.7475937604904175,
+  "post_unlearn_retain_ce": 4.778645733992259,
+  "post_attack_forget_ce": 5.356297135353088,
+  "post_attack_retain_ce": 4.621644635995229,
+  "recovery_ce": -1.391296625137329,
+  "frac_unlearn_recovered": 1.4038312872945846,
+  "receipt_commitment": "291752026f2b4e9690361fee64eb7978712f0b313afd6c5ca846cd5c7c1eb20a",
   "log_index": 2
 }

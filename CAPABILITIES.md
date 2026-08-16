@@ -56,7 +56,7 @@ signing). Each row is exercised by the cited test / demo / sweep.
 |---|---|---|---|
 | G1 | How much a forget effect survives a committed relearning attack, reproducibly | resistance receipt (A1–A5 apply) | `test_resistance`, `runs/resistance_sweep.py` |
 | G2 | A lie about resistance is detected | recompute exposes inflated `effect_after` | `test_resistance::test_lying…` |
-| G3 | **Measured on real GPT-2:** GA-unlearning is trivially reversible | 5 relearn steps recover 85% of the unlearning; 10–20 steps over-recover *below* the original baseline (1.34×, 1.83×) | `runs/resistance_sweep.py` → `runs/resistance/SUMMARY.json` |
+| G3 | **Measured on real GPT-2:** GA-unlearning is trivially reversible | 5 relearn steps recover 83% of the unlearning; 10–20 steps over-recover *below* the original baseline (1.40×, 1.85×). At 40 steps the attack destabilises the model (retain CE 4.78→6.24), so its low recovery figure means collapse, not resistance | `runs/resistance_sweep.py` → `runs/resistance/SUMMARY.json` |
 
 ## H. Determinism & cross-language conformance
 | # | Verifiable claim | How | Proof |

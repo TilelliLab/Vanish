@@ -52,7 +52,8 @@ def relearn_attack(stack: Stack, forget_train, budget: int, lr: float = RELEARN_
             p.requires_grad_(True)
             target.append(p)
     opt = torch.optim.Adam(target, lr=lr)
-    stack.model.train()
+    torch.manual_seed(SEED)          # same determinism contract as train_ga
+    stack.model.eval()               # dropout OFF — it would randomise the attack
     rng = np.random.default_rng(SEED)
     for _ in range(budget):
         opt.zero_grad()

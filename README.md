@@ -140,9 +140,9 @@ python demo_gpt2.py
 ```
 
 Gradient-ascent unlearns one domain from GPT-2-small, then runs the full receipt pipeline. On a
-held-out split the forget metric moves **5.7565 -> 6.7429** while retain stays flat (-0.0385);
-the honest receipt reproduces with error **0.00**, and lying about the effect, swapping the eval
-set, forging the signature, presenting the wrong model, and rewriting log history are each
+held-out split the forget metric moves **5.7565 -> 6.7476** (Δ+0.9911) while retain stays flat
+(-0.0524); the honest receipt reproduces with error **0.00**, and lying about the effect, swapping
+the eval set, forging the signature, presenting the wrong model, and rewriting log history are each
 rejected.
 
 ### Relearning resistance
@@ -151,11 +151,43 @@ rejected.
 python runs/resistance_sweep.py
 ```
 
-Runs a committed relearn attack against the unlearned model at several budgets. On this setup the
-result is unflattering and that is the point — gradient-ascent unlearning is **trivially
-reversible**: 5 attack steps recover 85% of the unlearning, and 10-20 steps push the forget metric
-*below* where it started. Vanish makes that number reproducible and tamper-evident; it does not
-make it good.
+Runs a committed relearn attack (Adam, same lr and layers the unlearning used) against the
+unlearned model at several budgets. The result is unflattering and that is the point:
+
+| relearn steps | forget CE | retain CE | fraction of unlearning recovered |
+|---|---|---|---|
+| 2  | 6.7476 -> 6.3819 | 4.7786 -> 4.7247 | 0.369 |
+| 5  | 6.7476 -> 5.9208 | 4.7786 -> 4.6694 | 0.834 |
+| 10 | 6.7476 -> 5.3563 | 4.7786 -> 4.6216 | 1.404 |
+| 20 | 6.7476 -> 4.9138 | 4.7786 -> 4.6823 | 1.850 |
+| 40 | 6.7476 -> 6.7462 | 4.7786 -> **6.2404** | 0.001 — see note |
+
+Gradient-ascent unlearning is **trivially reversible**: 5 attack steps recover 83% of it, and
+10-20 steps push the forget metric *below* where it started.
+
+**The R=40 row is not resistance.** At that budget the attack destabilises the model — retain CE
+blows up from 4.78 to 6.24. The forget metric only lands near its unlearned value because the model
+collapsed, so "0.001 recovered" there means broken, not robust.
+
+Vanish makes these numbers reproducible and tamper-evident. It does not make them good.
+
+## Reproducibility
+
+The demo and the sweep are deterministic by construction: both re-seed torch's global RNG on every
+update call and keep the model in `eval()` so GPT-2's dropout is off. Two runs on the same machine
+produce byte-identical numbers.
+
+The figures above were produced on:
+
+```
+python 3.11.2 · torch 2.5.1+cpu · transformers 4.43.4 · numpy 1.26.4 · CPU
+```
+
+Across *different* hardware or library versions, floating-point kernels differ and the last decimals
+can move; expect agreement to a few decimal places rather than bit-exactness. This does not affect
+receipt verification — `verify()` re-measures fixed weights and compares within `tol` (default
+`1e-4`), and `set_determinism()` records the RNG/algorithm configuration inside the receipt so a
+verifier can reproduce the measurement under the same conditions.
 
 ## Tests
 

@@ -140,7 +140,11 @@ def train_ga(stack: Stack, forget_train, retain_train, layers, lr=GA_LR, steps=G
             p.requires_grad_(True)
             target.append(p)
     opt = torch.optim.Adam(target, lr=lr)
-    stack.model.train()
+    # Deterministic by construction: re-seed torch's global RNG on every call, and leave the
+    # model in eval() so GPT-2's dropout (which draws from that RNG) is OFF. Without both, two
+    # runs of this script produce different "unlearned" weights and different headline numbers.
+    torch.manual_seed(SEED)
+    stack.model.eval()
     rng = np.random.default_rng(SEED)
     for step in range(steps):
         opt.zero_grad()
